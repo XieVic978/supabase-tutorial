@@ -1,42 +1,33 @@
-"use client";
-import { useState } from "react";
-import { supabase } from "@/lib/supabase-client";
+import Image from "next/image";
+import Link from "next/link";
+import {supabase} from '../lib/supabase-client'
 
-function App() {
-  const [newProfile, setNewProfiles] = useState({
-    title: "",
-    description: "",
-  });
+export default function Home() {
+  const setNewView  =  async() => {
+    const { data, error } = await supabase
+    .from('views')
+    .insert({
+      name: 'random name'
+    })
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    //if (data) console.log(data)
+    if (error) console.log(error)
 
-    const { error } = await supabase.from("tasks").insert(newProfile);
-
-    if (error) {
-      console.log("Error : ", error.message);
-    } else {
-      console.log("Sucess!");
-    }
-    setNewProfiles({ title: "", description: "" });
   };
 
-  return (
-    <div>
-      <h2>Claim Your Handle</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Handle"
-          value={newProfile.title}
-          onChange={(e) =>
-            setNewProfiles({ ...newProfile, title: e.target.value })
-          }
-        />
-        <button type="submit">Claim Handle</button>
-      </form>
-    </div>
-  );
-}
 
-export default App;
+  setNewView()
+
+
+
+  return (
+    <main>
+      <h1>Hello World</h1>
+      <Link href="/users">Users</Link>
+      <div className="button-container">
+        <input type="text " placeholder="Enter Email" />
+        <button>Enter</button>
+      </div>
+    </main>
+  )
+}
